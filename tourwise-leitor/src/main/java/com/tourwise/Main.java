@@ -5,6 +5,8 @@ import com.tourwise.excel.LeitorPlanilha;
 import com.tourwise.model.Hospedagem;
 import com.tourwise.javalogs.Log;
 import com.tourwise.notifications.NotificacaoService;
+import com.tourwise.notifications.NotificarAdms;
+import com.tourwise.notifications.NotificarUsuarios;
 import com.tourwise.notifications.SlackService;
 import io.github.cdimascio.dotenv.Dotenv;
 import software.amazon.awssdk.services.s3.endpoints.internal.Value;
@@ -18,8 +20,8 @@ public class Main {
         Dotenv dotenv = Dotenv.load();
         SlackService slackServiceUsers = new SlackService(dotenv.get("SLACK_API_TOKEN_USERS"));
         SlackService slackServiceDevs = new SlackService(dotenv.get("SLACK_API_TOKEN_DEV"));
-        NotificacaoService notificacaoServiceUsers = new NotificacaoService(slackServiceUsers);
-        NotificacaoService notificacaoServiceDev = new NotificacaoService(slackServiceDevs);
+        NotificacaoService notificacaoUsers = new NotificarUsuarios(slackServiceUsers);
+        NotificacaoService notificacaoDev = new NotificarAdms(slackServiceDevs);
         Integer qtdHosp = 0;
         List<String> arquivosLidos = new ArrayList<>();
 
@@ -71,13 +73,13 @@ public class Main {
 
                 insert.gravarNomeDePlanilhaLida(arquivo.getName());
                 arquivosLidos.add(arquivo.getName());
-                notificacaoServiceUsers.notificarNovosDados(arquivo.getName(), hospedagens.size());
+                notificacaoUsers.notificar(arquivo.getName(), hospedagens.size());
                 qtdHosp = hospedagens.size();
             }
         }
 
         Log.log("Nenhuma planilha nova encontrada", "yellow");
         Log.log("Programa encerrado", "blue");
-        notificacaoServiceDev.notificarExecucao(arquivosLidos, qtdHosp);
+        notificacaoDev.notificar(arquivosLidos, qtdHosp);
     }
 }
