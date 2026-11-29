@@ -68,11 +68,11 @@ public class  InsertData {
 
             if (!tipos_hospedagem.contains(tipoAtual)) {
                 template.update("INSERT INTO tipo_hospedagem (tipo_hospedagem) VALUES (?)", tipoAtual);
-                fk_tipo_hospedagem = template.queryForObject("SELECT MAX(id_tipo_hospedagem) FROM tipo_hospedagem", Integer.class);
+                fk_tipo_hospedagem = template.queryForObject("SELECT MAX(id_tipos_hospedagem) FROM tipo_hospedagem", Integer.class);
             }else{
                 for (String tipo : tipos_hospedagem) {
                     if(tipo.equalsIgnoreCase(tipoAtual)){
-                        fk_tipo_hospedagem = template.queryForObject("SELECT id_tipo_hospedagem FROM tipo_hospedagem WHERE tipo_hospedagem = ? ", Integer.class, tipoAtual);
+                        fk_tipo_hospedagem = template.queryForObject("SELECT id_tipos_hospedagem FROM tipo_hospedagem WHERE tipo_hospedagem = ? ", Integer.class, tipoAtual);
                     }
                 }
             }
