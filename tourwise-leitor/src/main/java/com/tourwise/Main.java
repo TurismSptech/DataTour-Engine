@@ -37,8 +37,8 @@ public class Main {
 
         SlackService slackServiceUsers = new SlackService(dotenv.get("SLACK_API_TOKEN_USERS"));
         SlackService slackServiceDevs = new SlackService(dotenv.get("SLACK_API_TOKEN_DEV"));
-        NotificacaoService notificacaoServiceUsers = new NotificacaoService(slackServiceUsers);
-        NotificacaoService notificacaoServiceDev = new NotificacaoService(slackServiceDevs);
+        NotificacaoService notificacaoUsers = new NotificarUsuarios(slackServiceUsers);
+        NotificacaoService notificacaoDev = new NotificarAdms(slackServiceDevs);
 
         Integer qtdHosp = 0;
 
@@ -125,7 +125,7 @@ public class Main {
 
                 insert.gravarNomeDePlanilhaLida(arquivo.key());
                 arquivosLidos.add(arquivo.key());
-                notificacaoServiceUsers.notificarNovosDados(arquivo.key(), hospedagens.size());
+                notificacaoUsers.notificar(arquivo.key(), hospedagens.size());
                 qtdHosp = hospedagens.size();
             }
         }
